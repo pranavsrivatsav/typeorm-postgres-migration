@@ -22,7 +22,8 @@ router.get("/:id", async (req: Request, res: Response) => {
 // POST /places
 router.post("/", async (req: Request, res: Response) => {
   const { name, lat, lon } = req.body;
-  const place = repo().create({ name, lat, lon });
+  const loc = `(${lon},${lat})`;
+  const place = repo().create({ name, lat, lon, loc });
   await repo().save(place);
   res.status(201).json(place);
 });

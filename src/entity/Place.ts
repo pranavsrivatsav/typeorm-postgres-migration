@@ -13,4 +13,7 @@ export class Place {
 
   @Column({ type: "numeric", precision: 10, scale: 7 })
   lon: number;
+
+  @Column({ type: "point" })
+  loc: string;
 }

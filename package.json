@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "nodemon --exec ts-node src/index.ts",
     "start": "ts-node src/index.ts",
+    "migration:create": "ts-node node_modules/typeorm/cli.js migration:create",
     "migration:run": "ts-node node_modules/typeorm/cli.js migration:run -d src/data-source.ts",
     "migration:revert": "ts-node node_modules/typeorm/cli.js migration:revert -d src/data-source.ts",
     "migration:show": "ts-node node_modules/typeorm/cli.js migration:show -d src/data-source.ts"
