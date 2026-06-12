@@ -1,0 +1,70 @@
+{
+  "info": {
+    "name": "Places API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get all places",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/places"
+      }
+    },
+    {
+      "name": "Get place by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/places/1"
+      }
+    },
+    {
+      "name": "Create place",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/places",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Eiffel Tower\",\n  \"lat\": 48.8584,\n  \"lon\": 2.2945\n}"
+        }
+      }
+    },
+    {
+      "name": "Update place",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/places/1",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Updated Name\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Delete place",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/places/1"
+      }
+    }
+  ]
+}
